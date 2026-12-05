@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {"name": "vlessforu", "urls": ["https://sub.vlessfo.ru/vlessforu/working_configs.txt"]},
+    {"name": "happcluchi", "urls": ["https://freevpn.happcluchi.workers.dev"]},
+    {"name": "AkresVPN", "urls": ["https://raw.githubusercontent.com/theakres/VPN/main/all"]},
+    {"name": "AeryxVPN", "urls": ["https://aeryxvpn-sub.aeryxvpn.workers.dev"]},
+    {"name": "Gidroksi", "urls": ["https://gidroksi.fun/free"]}
+  ]
+}

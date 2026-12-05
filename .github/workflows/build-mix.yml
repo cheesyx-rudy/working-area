@@ -1,0 +1,56 @@
+name: Build AeryxMIX subscription
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mix-sources.json'
+      - 'mix_parser.py'
+      - 'mix-profile-template.json'
+      - 'tests/**'
+      - '.github/workflows/build-mix.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aeryxmix-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check 'PyYAML>=6,<7' 'Babel>=2.15,<3'
+      - name: Run offline parser tests
+        run: python -m unittest discover -s tests -v
+      - name: Build AeryxMIX
+        run: python mix_parser.py
+      - name: Verify JSON and publish extensionless file
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s AeryxMIX
+          python -m json.tool AeryxMIX >/dev/null
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add AeryxMIX
+          if git diff --cached --quiet; then
+            echo 'AeryxMIX is unchanged.'
+          else
+            git commit -m 'Update AeryxMIX subscription'
+            git push origin HEAD:main
+          fi
