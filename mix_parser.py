@@ -106,6 +106,28 @@ def _country(label: str, host: str = "") -> str:
     return "Неизвестная локация"
 
 
+def _flag_for_location(location: str) -> str:
+    """Return a regional-indicator flag for a Russian country label."""
+    if location == "Европа":
+        return "🇪🇺"
+    if location == "Неизвестная локация":
+        return "🏳️"
+    code = None
+    low = location.casefold().strip()
+    for name, candidate in NAME_TO_CODE.items():
+        if name == low:
+            code = candidate
+            break
+    if not code:
+        for candidate, russian_name in RU.items():
+            if russian_name.casefold() == low:
+                code = candidate
+                break
+    if not code or len(code) != 2 or code not in RU:
+        return "🏳️"
+    return "".join(chr(0x1F1E6 + ord(char) - 65) for char in code)
+
+
 def _first(query: dict[str, list[str]], key: str, default: str = "") -> str:
     values = query.get(key, [])
     return str(values[0]) if values else default
@@ -499,9 +521,10 @@ def build() -> int:
             continue
         active_sources += 1
         total_nodes += count
-        profiles.append(_profile(template, f"Автовыбор | {name}", [node for nodes in groups.values() for node in nodes]))
+        profiles.append(_profile(template, f"🇪🇺 Автовыбор | {name}", [node for nodes in groups.values() for node in nodes]))
         for location in sorted(groups, key=lambda x: (x == "Неизвестная локация", x.casefold())):
-            profiles.append(_profile(template, f"{location} | {name}", groups[location]))
+            flag = _flag_for_location(location)
+            profiles.append(_profile(template, f"{flag} {location} | {name}", groups[location]))
         print(f"  [ok] {count} unique entries in {len(groups)} location profiles")
     if not profiles:
         print("ERROR: no supported entries; existing AeryxMIX left untouched", file=sys.stderr)
