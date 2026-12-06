@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mix-sources.json'
+      - 'sourcet.txt'
       - 'mix_parser.py'
       - 'mix-profile-template.json'
       - 'tests/**'
@@ -47,7 +47,7 @@ jobs:
           python -m json.tool AeryxMIX >/dev/null
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add AeryxMIX
+          git add AeryxMIX mix-sources.json
           if git diff --cached --quiet; then
             echo 'AeryxMIX is unchanged.'
           else

@@ -24,7 +24,8 @@ import yaml
 from babel import Locale
 
 ROOT = Path(__file__).resolve().parent
-SOURCES_FILE = ROOT / "mix-sources.json"
+SOURCE_TEXT_FILE = ROOT / "sourcet.txt"
+SOURCES_FILE = ROOT / "mix-sources.json"  # Generated automatically from sourcet.txt.
 TEMPLATE_FILE = ROOT / "mix-profile-template.json"
 OUTPUT_FILE = ROOT / "AeryxMIX"  # No extension by design.
 MAX_BYTES = 20 * 1024 * 1024
@@ -447,29 +448,41 @@ def _profile(template: dict, title: str, outbounds: list[dict]) -> dict:
     return profile
 
 
-def _load_sources() -> list[dict]:
-    raw = json.loads(SOURCES_FILE.read_text(encoding="utf-8-sig"))
-    if not isinstance(raw, dict) or not isinstance(raw.get("sources"), list):
-        raise ValueError("mix-sources.json must contain a sources array")
+def _parse_source_text(text: str) -> list[dict]:
+    """Parse the human-friendly [project] / URL-per-line source list."""
     merged: OrderedDict[str, dict] = OrderedDict()
-    for entry in raw["sources"]:
-        if not isinstance(entry, dict):
+    current: dict | None = None
+    for line_number, raw_line in enumerate(text.splitlines(), 1):
+        line = raw_line.strip().lstrip("\\ufeff")
+        if not line or line.startswith(("#", ";", "//")):
             continue
-        name = str(entry.get("name") or "").strip()
-        if not name:
+        if line.startswith("[") and line.endswith("]"):
+            name = line[1:-1].strip()
+            if not name:
+                raise ValueError(f"sourcet.txt:{line_number}: project name cannot be empty")
+            key = name.casefold()
+            current = merged.setdefault(key, {"name": name, "urls": []})
             continue
-        urls = entry.get("urls", [])
-        if isinstance(urls, str):
-            urls = [urls]
-        if not isinstance(urls, list):
-            continue
-        key = name.casefold()
-        merged.setdefault(key, {"name": name, "urls": []})
-        for url in urls:
-            url = str(url).strip()
-            if url and url not in merged[key]["urls"]:
-                merged[key]["urls"].append(url)
-    return list(merged.values())
+        if current is None:
+            raise ValueError(f"sourcet.txt:{line_number}: add a [project name] line before the URL")
+        if not line.lower().startswith(("https://", "http://")) or any(ch.isspace() for ch in line):
+            raise ValueError(f"sourcet.txt:{line_number}: expected a full http(s) URL or [project name]")
+        if line not in current["urls"]:
+            current["urls"].append(line)
+    sources = [entry for entry in merged.values() if entry["urls"]]
+    if not sources:
+        raise ValueError("sourcet.txt contains no sources; use [project name] followed by one or more URLs")
+    return sources
+
+
+def _load_sources() -> list[dict]:
+    if not SOURCE_TEXT_FILE.is_file():
+        raise FileNotFoundError(f"Missing source list: {SOURCE_TEXT_FILE}")
+    sources = _parse_source_text(SOURCE_TEXT_FILE.read_text(encoding="utf-8-sig"))
+    generated = {"sources": sources}
+    SOURCES_FILE.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(f"Source list converted: {SOURCE_TEXT_FILE.name} -> {SOURCES_FILE.name}")
+    return sources
 
 
 def _group_records(records: list[tuple[dict, str, str]]) -> OrderedDict[str, list[dict]]:
