@@ -62,6 +62,34 @@ class MixParserTests(unittest.TestCase):
         self.assertEqual(profile["outbounds"][0]["tag"], "proxy-1")
         self.assertEqual(profile["outbounds"][1]["tag"], "direct")
 
+    def test_sourcet_txt_parser_groups_multiple_urls(self):
+        text = """# project one
+[vlessforu]
+https://example.com/one
+https://example.com/two
+
+[happcluchi]
+https://example.org/sub
+
+[vlessforu]
+https://example.com/three
+"""
+        sources = mix._parse_source_text(text)
+        self.assertEqual([x["name"] for x in sources], ["vlessforu", "happcluchi"])
+        self.assertEqual(sources[0]["urls"], [
+            "https://example.com/one",
+            "https://example.com/two",
+            "https://example.com/three",
+        ])
+
+    def test_sourcet_txt_requires_project_header(self):
+        with self.assertRaisesRegex(ValueError, "project name"):
+            mix._parse_source_text("https://example.com/sub")
+
+    def test_sourcet_txt_rejects_malformed_lines(self):
+        with self.assertRaisesRegex(ValueError, "full http"):
+            mix._parse_source_text("[project]\nnot-a-url")
+
 
 if __name__ == "__main__":
     unittest.main()

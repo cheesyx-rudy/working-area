@@ -453,7 +453,7 @@ def _parse_source_text(text: str) -> list[dict]:
     merged: OrderedDict[str, dict] = OrderedDict()
     current: dict | None = None
     for line_number, raw_line in enumerate(text.splitlines(), 1):
-        line = raw_line.strip().lstrip("\\ufeff")
+        line = raw_line.strip().lstrip("\ufeff")
         if not line or line.startswith(("#", ";", "//")):
             continue
         if line.startswith("[") and line.endswith("]"):
@@ -480,7 +480,7 @@ def _load_sources() -> list[dict]:
         raise FileNotFoundError(f"Missing source list: {SOURCE_TEXT_FILE}")
     sources = _parse_source_text(SOURCE_TEXT_FILE.read_text(encoding="utf-8-sig"))
     generated = {"sources": sources}
-    SOURCES_FILE.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    SOURCES_FILE.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Source list converted: {SOURCE_TEXT_FILE.name} -> {SOURCES_FILE.name}")
     return sources
 

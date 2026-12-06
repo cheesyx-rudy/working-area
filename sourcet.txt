@@ -1,1 +1,19 @@
-# Добавляй проекты в формате [Название], а под ним указывай ссылки.\n# Несколько ссылок одного проекта размещай в одном блоке.\n# Порядок блоков определяет порядок проектов в подписке.\n\n[vlessforu]\nhttps://sub.vlessfo.ru/vlessforu/working_configs.txt\n\n[happcluchi]\nhttps://freevpn.happcluchi.workers.dev\n\n[AkresVPN]\nhttps://raw.githubusercontent.com/theakres/VPN/main/all\n\n[AeryxVPN]\nhttps://aeryxvpn-sub.aeryxvpn.workers.dev\nhttps://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json\n\n[Gidroksi]\nhttps://gidroksi.fun/free\n
+# Добавляй проекты в формате [Название], а под ним указывай ссылки.
+# Несколько ссылок одного проекта размещай в одном блоке.
+# Порядок блоков определяет порядок проектов в подписке.
+
+[vlessforu]
+https://sub.vlessfo.ru/vlessforu/working_configs.txt
+
+[happcluchi]
+https://freevpn.happcluchi.workers.dev
+
+[AkresVPN]
+https://raw.githubusercontent.com/theakres/VPN/main/all
+
+[AeryxVPN]
+https://aeryxvpn-sub.aeryxvpn.workers.dev
+https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
+
+[Gidroksi]
+https://gidroksi.fun/free
