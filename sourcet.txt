@@ -2,6 +2,16 @@
 # Несколько ссылок одного проекта размещай в одном блоке.
 # Порядок блоков определяет порядок проектов в подписке.
 
+[AeryxVPN]
+https://aeryxvpn-sub.aeryxvpn.workers.dev
+https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
+
+[#РКП - БС]
+https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/whitelist.txt
+
+[#РКП - ЧС]
+https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/blacklist.txt
+
 [vlessforu]
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
 
@@ -11,9 +21,27 @@ https://freevpn.happcluchi.workers.dev
 [AkresVPN]
 https://raw.githubusercontent.com/theakres/VPN/main/all
 
-[AeryxVPN]
-https://aeryxvpn-sub.aeryxvpn.workers.dev
-https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
-
 [Gidroksi]
 https://gidroksi.fun/free
+https://gidroksi.fun/black-list
+
+[PizdukVPN]
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer
+
+[Steklo VPN]
+https://whitelist-free-zloy201107.apruxdomain.online/BS.txt
+https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt
+
+[квфл]
+https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/wl
+https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/bl
+https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/gemini
+https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/fullbl
+
+[kuertov project]
+https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt
+https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt
+
+[Бункер Кота]
+https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
+
