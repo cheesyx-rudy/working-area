@@ -34,7 +34,12 @@
     {
       "name": "AkresVPN",
       "urls": [
-        "https://raw.githubusercontent.com/theakres/VPN/main/all",
+        "https://raw.githubusercontent.com/theakres/VPN/main/all"
+      ]
+    },
+    {
+      "name": "AkresVPN - БС",
+      "urls": [
         "https://github.com/theakres/VPN/raw/main/bwl"
       ]
     },
@@ -46,43 +51,61 @@
       ]
     },
     {
-      "name": "Gidroksi",
+      "name": "Gidroksi - ЧС",
       "urls": [
-        "https://gidroksi.fun/free",
         "https://gidroksi.fun/black-list"
       ]
     },
     {
-      "name": "PizdukVPN",
+      "name": "PizdukVPN - БС",
       "urls": [
-        "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer"
+        "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl"
       ]
     },
     {
-      "name": "Steklo VPN",
+      "name": "PizdukVPN - ЧС",
       "urls": [
-        "https://whitelist-free-zloy201107.apruxdomain.online/BS.txt",
+        "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub"
+      ]
+    },
+    {
+      "name": "Steklo VPN - БС",
+      "urls": [
+        "https://whitelist-free-zloy201107.apruxdomain.online/BS.txt"
+      ]
+    },
+    {
+      "name": "Steklo VPN - ЧС",
+      "urls": [
         "https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt"
       ]
     },
     {
-      "name": "квфл",
+      "name": "квфл - БС",
       "urls": [
-        "https://pozor.bond/sub/asmfpwjyruxe",
-        "https://pozor.bond/sub/c63tbrstrqnd",
-        "https://pozor.bond/sub/ph526xcc37a4",
-        "https://pozor.bond/sub/u2twga5rh84e"
+        "https://pozor.bond/sub/asmfpwjyruxe"
       ]
     },
     {
-      "name": "kuertov project",
+      "name": "квфл - ЧС",
       "urls": [
-        "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt",
+        "https://pozor.bond/sub/c63tbrstrqnd"
+      ]
+    },
+    {
+      "name": "kuertov project - БС",
+      "urls": [
+        "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt"
+      ]
+    },
+    {
+      "name": "kuertov project - ЧС",
+      "urls": [
         "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt"
       ]
     },
     {
-      "name": "Бункер Кота",
+      "name": "Бункер Кота БС/ЧС",
       "urls": [
         "https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt"
       ]
