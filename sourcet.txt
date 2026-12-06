@@ -7,10 +7,10 @@ https://aeryxvpn-sub.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
 
 [#РКП - БС]
-https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/whitelist.txt
+https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
 
 [#РКП - ЧС]
-https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/blacklist.txt
+https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
 
 [vlessforu]
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
@@ -45,3 +45,5 @@ https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt
 [Бункер Кота]
 https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
 
+[PieProject]
+https://pieprojectlab.github.io/PieProject/dist/subscription.json
