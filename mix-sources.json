@@ -34,7 +34,8 @@
     {
       "name": "AkresVPN",
       "urls": [
-        "https://raw.githubusercontent.com/theakres/VPN/main/all"
+        "https://raw.githubusercontent.com/theakres/VPN/main/all",
+        "https://github.com/theakres/VPN/raw/main/bwl"
       ]
     },
     {
