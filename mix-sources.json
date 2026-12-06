@@ -1,6 +1,25 @@
 {
   "sources": [
     {
+      "name": "AeryxVPN",
+      "urls": [
+        "https://aeryxvpn-sub.aeryxvpn.workers.dev",
+        "https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json"
+      ]
+    },
+    {
+      "name": "#РКП - БС",
+      "urls": [
+        "https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/whitelist.txt"
+      ]
+    },
+    {
+      "name": "#РКП - ЧС",
+      "urls": [
+        "https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/blacklist.txt"
+      ]
+    },
+    {
       "name": "vlessforu",
       "urls": [
         "https://sub.vlessfo.ru/vlessforu/working_configs.txt"
@@ -19,16 +38,45 @@
       ]
     },
     {
-      "name": "AeryxVPN",
+      "name": "Gidroksi",
       "urls": [
-        "https://aeryxvpn-sub.aeryxvpn.workers.dev",
-        "https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json"
+        "https://gidroksi.fun/free",
+        "https://gidroksi.fun/black-list"
       ]
     },
     {
-      "name": "Gidroksi",
+      "name": "PizdukVPN",
       "urls": [
-        "https://gidroksi.fun/free"
+        "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer"
+      ]
+    },
+    {
+      "name": "Steklo VPN",
+      "urls": [
+        "https://whitelist-free-zloy201107.apruxdomain.online/BS.txt",
+        "https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt"
+      ]
+    },
+    {
+      "name": "квфл",
+      "urls": [
+        "https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/wl",
+        "https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/bl",
+        "https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/gemini",
+        "https://p.kfwl.lol/https://hub.mos.ru/kfwl/auto/raw/main/fullbl"
+      ]
+    },
+    {
+      "name": "kuertov project",
+      "urls": [
+        "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt",
+        "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt"
+      ]
+    },
+    {
+      "name": "Бункер Кота",
+      "urls": [
+        "https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt"
       ]
     }
   ]
