@@ -22,6 +22,10 @@ https://freevpn.happcluchi.workers.dev
 https://raw.githubusercontent.com/theakres/VPN/main/all
 https://github.com/theakres/VPN/raw/main/bwl
 
+[Hiddify]
+https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
+https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
+
 [Gidroksi]
 https://gidroksi.fun/free
 https://gidroksi.fun/black-list
