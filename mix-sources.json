@@ -39,6 +39,13 @@
       ]
     },
     {
+      "name": "Hiddify",
+      "urls": [
+        "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn",
+        "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum"
+      ]
+    },
+    {
       "name": "Gidroksi",
       "urls": [
         "https://gidroksi.fun/free",
