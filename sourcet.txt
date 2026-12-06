@@ -20,34 +20,42 @@ https://freevpn.happcluchi.workers.dev
 
 [AkresVPN]
 https://raw.githubusercontent.com/theakres/VPN/main/all
+
+[AkresVPN - БС]
 https://github.com/theakres/VPN/raw/main/bwl
 
 [Hiddify]
 https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
 https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
 
-[Gidroksi]
-https://gidroksi.fun/free
+[Gidroksi - ЧС]
 https://gidroksi.fun/black-list
 
-[PizdukVPN]
-https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer
+[PizdukVPN - БС]
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl
 
-[Steklo VPN]
+[PizdukVPN - ЧС]
+https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub
+
+[Steklo VPN - БС]
 https://whitelist-free-zloy201107.apruxdomain.online/BS.txt
+
+[Steklo VPN - ЧС]
 https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt
 
-[квфл]
+[квфл - БС]
 https://pozor.bond/sub/asmfpwjyruxe
-https://pozor.bond/sub/c63tbrstrqnd
-https://pozor.bond/sub/ph526xcc37a4
-https://pozor.bond/sub/u2twga5rh84e
 
-[kuertov project]
+[квфл - ЧС]
+https://pozor.bond/sub/c63tbrstrqnd
+
+[kuertov project - БС]
 https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt
+
+[kuertov project - ЧС]
 https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt
 
-[Бункер Кота]
+[Бункер Кота БС/ЧС]
 https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
 
 [PieProject]
