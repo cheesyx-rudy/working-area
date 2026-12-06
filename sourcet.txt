@@ -20,6 +20,7 @@ https://freevpn.happcluchi.workers.dev
 
 [AkresVPN]
 https://raw.githubusercontent.com/theakres/VPN/main/all
+https://github.com/theakres/VPN/raw/main/bwl
 
 [Gidroksi]
 https://gidroksi.fun/free
