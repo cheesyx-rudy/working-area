@@ -10,13 +10,13 @@
     {
       "name": "#РКП - БС",
       "urls": [
-        "https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/whitelist.txt"
+        "https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl"
       ]
     },
     {
       "name": "#РКП - ЧС",
       "urls": [
-        "https://raw.githubusercontent.com/RKPchannel/RKP_bypass_configs/refs/heads/main/blacklist.txt"
+        "https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl"
       ]
     },
     {
@@ -77,6 +77,12 @@
       "name": "Бункер Кота",
       "urls": [
         "https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt"
+      ]
+    },
+    {
+      "name": "PieProject",
+      "urls": [
+        "https://pieprojectlab.github.io/PieProject/dist/subscription.json"
       ]
     }
   ]
