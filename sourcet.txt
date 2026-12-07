@@ -7,10 +7,10 @@ https://aeryxvpn-sub.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
 
 [#РКП - БС]
-https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
+https://pozor.bond/sub/18ikyo30j8az
 
 [#РКП - ЧС]
-https://p.kfwl.lol/https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
+https://pozor.bond/sub/itzvspfopnp4
 
 [vlessforu]
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
@@ -44,7 +44,7 @@ https://whitelist-free-zloy201107.apruxdomain.online/BS.txt
 https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt
 
 [квфл - БС]
-https://pozor.bond/sub/asmfpwjyruxe
+https://pozor.bond/sub/jygeaxj6a546
 
 [квфл - ЧС]
 https://pozor.bond/sub/c63tbrstrqnd
@@ -53,10 +53,10 @@ https://pozor.bond/sub/c63tbrstrqnd
 https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt
 
 [kuertov project - ЧС]
-https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/blacklist.txt
+https://pozor.bond/sub/d46qbvhsp1ig
 
 [Бункер Кота БС/ЧС]
-https://p.kfwl.lol/https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt
+https://pozor.bond/sub/avlsy32j9a5u
 
 [PieProject]
 https://pieprojectlab.github.io/PieProject/dist/subscription.json
