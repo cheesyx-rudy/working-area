@@ -12,6 +12,9 @@ https://pozor.bond/sub/18ikyo30j8az
 [#РКП - ЧС]
 https://pozor.bond/sub/itzvspfopnp4
 
+[PieProject]
+https://pieprojectlab.github.io/PieProject/dist/subscription.json
+
 [vlessforu]
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
 
@@ -49,14 +52,7 @@ https://pozor.bond/sub/jygeaxj6a546
 [квфл - ЧС]
 https://pozor.bond/sub/c63tbrstrqnd
 
-[kuertov project - БС]
-https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt
-
-[kuertov project - ЧС]
-https://pozor.bond/sub/d46qbvhsp1ig
-
 [Бункер Кота БС/ЧС]
 https://pozor.bond/sub/avlsy32j9a5u
 
-[PieProject]
-https://pieprojectlab.github.io/PieProject/dist/subscription.json
+
