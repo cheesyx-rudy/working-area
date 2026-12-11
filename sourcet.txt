@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/theakres/VPN/main/all
 [AkresVPN - БС]
 https://github.com/theakres/VPN/raw/main/bwl
 
-[Hiddify]
+[Hiddifycode]
 https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn
 https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
 
