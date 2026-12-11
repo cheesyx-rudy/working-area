@@ -20,6 +20,12 @@
       ]
     },
     {
+      "name": "PieProject",
+      "urls": [
+        "https://pieprojectlab.github.io/PieProject/dist/subscription.json"
+      ]
+    },
+    {
       "name": "vlessforu",
       "urls": [
         "https://sub.vlessfo.ru/vlessforu/working_configs.txt"
@@ -93,27 +99,9 @@
       ]
     },
     {
-      "name": "kuertov project - БС",
-      "urls": [
-        "https://p.kfwl.lol/https://hub.mos.ru/onyx/kuertov-sub/-/raw/main/whitelist.txt"
-      ]
-    },
-    {
-      "name": "kuertov project - ЧС",
-      "urls": [
-        "https://pozor.bond/sub/d46qbvhsp1ig"
-      ]
-    },
-    {
       "name": "Бункер Кота БС/ЧС",
       "urls": [
         "https://pozor.bond/sub/avlsy32j9a5u"
-      ]
-    },
-    {
-      "name": "PieProject",
-      "urls": [
-        "https://pieprojectlab.github.io/PieProject/dist/subscription.json"
       ]
     }
   ]
