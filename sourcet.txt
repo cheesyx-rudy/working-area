@@ -13,7 +13,8 @@ https://pozor.bond/sub/18ikyo30j8az
 https://pozor.bond/sub/itzvspfopnp4
 
 [PieProject]
-https://pieprojectlab.github.io/PieProject/dist/subscription.json
+https://pieprojectlab.s.gy/PieProjectFastMain
+https://pieprojectlab.s.gy/PieProjectFastMirror
 
 [vlessforu]
 https://sub.vlessfo.ru/vlessforu/working_configs.txt
