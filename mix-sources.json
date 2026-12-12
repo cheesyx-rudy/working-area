@@ -22,7 +22,8 @@
     {
       "name": "PieProject",
       "urls": [
-        "https://pieprojectlab.github.io/PieProject/dist/subscription.json"
+        "https://pieprojectlab.s.gy/PieProjectFastMain",
+        "https://pieprojectlab.s.gy/PieProjectFastMirror"
       ]
     },
     {
