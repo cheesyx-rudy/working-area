@@ -54,11 +54,30 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git add AeryxMIX mix-sources.json
+          git add AeryxMIX AeryxMIX.metadata.json mix-sources.json
 
           if git diff --cached --quiet; then
             echo 'AeryxMIX is unchanged.'
           else
             git commit -m 'Update AeryxMIX subscription'
+            git push origin HEAD:main
+          fi
+
+      - name: Publish build report even if the build failed
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s AeryxMIX.metadata.json ]; then
+            echo 'No build report was generated.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git add AeryxMIX.metadata.json
+          if git diff --cached --quiet; then
+            echo 'Failure report is unchanged.'
+          else
+            git commit -m 'Record AeryxMIX build report'
             git push origin HEAD:main
           fi
