@@ -2,31 +2,31 @@
   "report_type": "aeryxmix-build-report",
   "report_version": 1,
   "status": "success",
-  "generated_at": "2026-12-13T18:01:09Z",
-  "started_at": "2026-12-13T18:00:49Z",
-  "duration_seconds": 20.1,
+  "generated_at": "2026-12-13T21:00:59Z",
+  "started_at": "2026-12-13T21:00:45Z",
+  "duration_seconds": 14.099,
   "sources_total": 17,
   "sources_with_entries": 15,
   "feeds_total": 20,
   "feeds_successful": 18,
   "feeds_failed": 2,
-  "extracted_entries": 2368,
-  "unique_config_count": 848,
-  "profile_count": 156,
-  "config_entries_in_profiles": 1696,
+  "extracted_entries": 2173,
+  "unique_config_count": 873,
+  "profile_count": 180,
+  "config_entries_in_profiles": 1746,
   "protocol_unique": {
-    "hysteria": 49,
-    "shadowsocks": 4,
-    "trojan": 5,
-    "vless": 757,
-    "vmess": 33
+    "hysteria": 59,
+    "shadowsocks": 5,
+    "trojan": 15,
+    "vless": 764,
+    "vmess": 30
   },
   "protocol_profile_entries": {
-    "hysteria": 98,
-    "shadowsocks": 8,
-    "trojan": 10,
-    "vless": 1514,
-    "vmess": 66
+    "hysteria": 118,
+    "shadowsocks": 10,
+    "trojan": 30,
+    "vless": 1528,
+    "vmess": 60
   },
   "source_results": [
     {
@@ -35,26 +35,28 @@
       "feeds_total": 2,
       "feeds_successful": 2,
       "feeds_failed": 0,
-      "extracted_entries": 636,
-      "unique_entries_after_project_deduplication": 94,
-      "location_groups": 5,
-      "profiles_created": 6,
+      "extracted_entries": 496,
+      "unique_entries_after_project_deduplication": 62,
+      "location_groups": 18,
+      "profiles_created": 19,
       "protocol_unique": {
-        "trojan": 2,
-        "vless": 92
+        "hysteria": 2,
+        "shadowsocks": 1,
+        "trojan": 1,
+        "vless": 58
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 117406,
-          "extracted_entries": 260
+          "bytes_received": 248523,
+          "extracted_entries": 248
         },
         {
           "feed_number": 2,
           "status": "success",
-          "bytes_received": 457985,
-          "extracted_entries": 376
+          "bytes_received": 439887,
+          "extracted_entries": 248
         }
       ]
     },
@@ -64,19 +66,21 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 24,
-      "unique_entries_after_project_deduplication": 24,
-      "location_groups": 9,
-      "profiles_created": 10,
+      "extracted_entries": 64,
+      "unique_entries_after_project_deduplication": 63,
+      "location_groups": 13,
+      "profiles_created": 14,
       "protocol_unique": {
-        "vless": 24
+        "hysteria": 2,
+        "trojan": 1,
+        "vless": 60
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 9568,
-          "extracted_entries": 24
+          "bytes_received": 29860,
+          "extracted_entries": 64
         }
       ]
     },
@@ -86,22 +90,23 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 72,
-      "unique_entries_after_project_deduplication": 69,
-      "location_groups": 13,
-      "profiles_created": 14,
+      "extracted_entries": 128,
+      "unique_entries_after_project_deduplication": 123,
+      "location_groups": 26,
+      "profiles_created": 27,
       "protocol_unique": {
-        "hysteria": 3,
+        "hysteria": 7,
         "shadowsocks": 3,
-        "vless": 62,
-        "vmess": 1
+        "trojan": 2,
+        "vless": 109,
+        "vmess": 2
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 22860,
-          "extracted_entries": 72
+          "bytes_received": 41988,
+          "extracted_entries": 128
         }
       ]
     },
@@ -141,22 +146,22 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 163,
-      "unique_entries_after_project_deduplication": 163,
-      "location_groups": 25,
-      "profiles_created": 26,
+      "extracted_entries": 217,
+      "unique_entries_after_project_deduplication": 217,
+      "location_groups": 24,
+      "profiles_created": 25,
       "protocol_unique": {
-        "hysteria": 20,
-        "trojan": 1,
-        "vless": 110,
-        "vmess": 32
+        "hysteria": 21,
+        "trojan": 8,
+        "vless": 160,
+        "vmess": 28
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 55706,
-          "extracted_entries": 163
+          "bytes_received": 81280,
+          "extracted_entries": 217
         }
       ]
     },
@@ -226,12 +231,13 @@
       "feeds_total": 2,
       "feeds_successful": 2,
       "feeds_failed": 0,
-      "extracted_entries": 234,
-      "unique_entries_after_project_deduplication": 120,
-      "location_groups": 16,
-      "profiles_created": 17,
+      "extracted_entries": 21,
+      "unique_entries_after_project_deduplication": 21,
+      "location_groups": 13,
+      "profiles_created": 14,
       "protocol_unique": {
-        "vless": 120
+        "trojan": 1,
+        "vless": 20
       },
       "feeds": [
         {
@@ -243,8 +249,8 @@
         {
           "feed_number": 2,
           "status": "success",
-          "bytes_received": 74220,
-          "extracted_entries": 215
+          "bytes_received": 1292,
+          "extracted_entries": 2
         }
       ]
     },
@@ -254,19 +260,19 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 5,
-      "unique_entries_after_project_deduplication": 5,
+      "extracted_entries": 8,
+      "unique_entries_after_project_deduplication": 8,
       "location_groups": 2,
       "profiles_created": 3,
       "protocol_unique": {
-        "vless": 5
+        "vless": 8
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 2680,
-          "extracted_entries": 5
+          "bytes_received": 7044,
+          "extracted_entries": 8
         }
       ]
     },
@@ -277,17 +283,17 @@
       "feeds_successful": 1,
       "feeds_failed": 0,
       "extracted_entries": 25,
-      "unique_entries_after_project_deduplication": 21,
-      "location_groups": 9,
-      "profiles_created": 10,
+      "unique_entries_after_project_deduplication": 22,
+      "location_groups": 5,
+      "profiles_created": 6,
       "protocol_unique": {
-        "vless": 21
+        "vless": 22
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 11521,
+          "bytes_received": 12550,
           "extracted_entries": 25
         }
       ]
@@ -300,24 +306,47 @@
       "feeds_failed": 0,
       "extracted_entries": 62,
       "unique_entries_after_project_deduplication": 62,
-      "location_groups": 13,
-      "profiles_created": 14,
+      "location_groups": 19,
+      "profiles_created": 20,
       "protocol_unique": {
-        "hysteria": 1,
+        "hysteria": 2,
         "trojan": 1,
-        "vless": 60
+        "vless": 59
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 35725,
+          "bytes_received": 36317,
           "extracted_entries": 62
         }
       ]
     },
     {
       "project": "Steklo VPN - БС",
+      "status": "success",
+      "feeds_total": 1,
+      "feeds_successful": 1,
+      "feeds_failed": 0,
+      "extracted_entries": 10,
+      "unique_entries_after_project_deduplication": 10,
+      "location_groups": 4,
+      "profiles_created": 5,
+      "protocol_unique": {
+        "hysteria": 1,
+        "vless": 9
+      },
+      "feeds": [
+        {
+          "feed_number": 1,
+          "status": "success",
+          "bytes_received": 7874,
+          "extracted_entries": 10
+        }
+      ]
+    },
+    {
+      "project": "Steklo VPN - ЧС",
       "status": "success",
       "feeds_total": 1,
       "feeds_successful": 1,
@@ -333,36 +362,35 @@
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 4300,
+          "bytes_received": 4259,
           "extracted_entries": 5
         }
       ]
     },
     {
-      "project": "Steklo VPN - ЧС",
+      "project": "квфл - БС",
       "status": "success",
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 7,
-      "unique_entries_after_project_deduplication": 7,
-      "location_groups": 6,
-      "profiles_created": 7,
+      "extracted_entries": 6,
+      "unique_entries_after_project_deduplication": 6,
+      "location_groups": 1,
+      "profiles_created": 2,
       "protocol_unique": {
-        "hysteria": 1,
         "vless": 6
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 3375,
-          "extracted_entries": 7
+          "bytes_received": 4556,
+          "extracted_entries": 6
         }
       ]
     },
     {
-      "project": "квфл - БС",
+      "project": "квфл - ЧС",
       "status": "success",
       "feeds_total": 1,
       "feeds_successful": 1,
@@ -378,30 +406,8 @@
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 3060,
+          "bytes_received": 648,
           "extracted_entries": 2
-        }
-      ]
-    },
-    {
-      "project": "квфл - ЧС",
-      "status": "success",
-      "feeds_total": 1,
-      "feeds_successful": 1,
-      "feeds_failed": 0,
-      "extracted_entries": 4,
-      "unique_entries_after_project_deduplication": 4,
-      "location_groups": 3,
-      "profiles_created": 4,
-      "protocol_unique": {
-        "vless": 4
-      },
-      "feeds": [
-        {
-          "feed_number": 1,
-          "status": "success",
-          "bytes_received": 1236,
-          "extracted_entries": 4
         }
       ]
     },
@@ -430,8 +436,8 @@
     }
   ],
   "output_file": "AeryxMIX",
-  "output_size_bytes": 4368017,
-  "output_sha256": "e0aae5ee7236ff2060e59f61ad946aa662ffc1636b1fb0459681447acf86e66e",
+  "output_size_bytes": 4858363,
+  "output_sha256": "b4f0344ad1ec8ed874d5c2fa14ff64eba6449d8b4b413d5713fcc4501ad9522b",
   "connectivity_validation_performed": false,
   "core_validation_performed": false,
   "xray_validation_performed": false,
