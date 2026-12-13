@@ -14,8 +14,10 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.request
-from collections import OrderedDict
+from collections import Counter, OrderedDict
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -28,6 +30,7 @@ SOURCE_TEXT_FILE = ROOT / "sourcet.txt"
 SOURCES_FILE = ROOT / "mix-sources.json"  # Generated automatically from sourcet.txt.
 TEMPLATE_FILE = ROOT / "mix-profile-template.json"
 OUTPUT_FILE = ROOT / "AeryxMIX"  # No extension by design.
+REPORT_FILE = ROOT / "AeryxMIX.metadata.json"
 MAX_BYTES = 20 * 1024 * 1024
 TIMEOUT = 25
 SCHEMES = ("vless", "vmess", "trojan", "ss", "hysteria2", "hy2", "socks", "socks5", "http", "https")
@@ -497,18 +500,49 @@ def _group_records(records: list[tuple[dict, str, str]]) -> OrderedDict[str, lis
     return groups
 
 
+
+def _write_report(report: dict) -> None:
+    temp = REPORT_FILE.with_name(REPORT_FILE.name + ".tmp")
+    temp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(REPORT_FILE)
+
+
+def _failure_report(message: str, error_type: str, started_at: str | None = None) -> None:
+    _write_report({
+        "report_type": "aeryxmix-build-report",
+        "report_version": 1,
+        "status": "failed",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "started_at": started_at,
+        "error_type": error_type,
+        "message": message[:500],
+        "connectivity_validation_performed": False,
+        "core_validation_performed": False,
+        "xray_validation_performed": False,
+        "note": "The MIX parser retrieves published feeds, extracts supported entries, removes duplicates within each project, and groups entries by project and location. It does not test connectivity or run Core/Xray validation.",
+    })
+
+
 def build() -> int:
+    started_clock = time.perf_counter()
+    started_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     if not TEMPLATE_FILE.is_file():
         raise FileNotFoundError(f"Missing template: {TEMPLATE_FILE}")
     template = json.loads(TEMPLATE_FILE.read_text(encoding="utf-8-sig"))
     if not isinstance(template, dict):
         raise ValueError("Profile template must be an object")
+
     profiles: list[dict] = []
     active_sources = total_nodes = 0
+    total_extracted = feed_total = feed_successful = feed_failed = 0
+    unique_protocol_counts: Counter[str] = Counter()
+    source_results: list[dict] = []
     sources = _load_sources()
+
     for source in sources:
         name, urls = source["name"], source["urls"]
         print(f"\n=== {name} ===")
+        feed_total += len(urls)
         fetched: dict[int, tuple[str, str] | Exception] = {}
         with ThreadPoolExecutor(max_workers=max(1, min(6, len(urls)))) as pool:
             futures = {pool.submit(_fetch, url): i for i, url in enumerate(urls)}
@@ -517,44 +551,169 @@ def build() -> int:
                     fetched[futures[future]] = future.result()
                 except Exception as exc:
                     fetched[futures[future]] = exc
+
         records: list[tuple[dict, str, str]] = []
+        source_extracted = source_feed_successful = source_feed_failed = 0
+        source_feed_details: list[dict] = []
+
         for i, url in enumerate(urls):
             result = fetched.get(i)
             if isinstance(result, Exception) or result is None:
-                print(f"  [warning] feed unavailable: {url} ({result})")
+                source_feed_failed += 1
+                feed_failed += 1
+                source_feed_details.append({
+                    "feed_number": i + 1,
+                    "status": "failed",
+                    "error_type": type(result).__name__ if isinstance(result, Exception) else "MissingResult",
+                })
+                print(f"  [warning] feed unavailable: {url} ({type(result).__name__ if isinstance(result, Exception) else 'no result'})")
                 continue
+
             body, final_url = result
             extracted = _extract_records(body)
-            print(f"  [feed {i + 1}] {final_url}: {len(extracted)} extracted items")
+            source_feed_successful += 1
+            feed_successful += 1
+            source_extracted += len(extracted)
+            total_extracted += len(extracted)
             records.extend(extracted)
+            source_feed_details.append({
+                "feed_number": i + 1,
+                "status": "success",
+                "bytes_received": len(body.encode("utf-8")),
+                "extracted_entries": len(extracted),
+            })
+            print(f"  [feed {i + 1}] {final_url}: {len(extracted)} extracted items")
+
         groups = _group_records(records)
         count = sum(map(len, groups.values()))
-        if not count:
+        source_protocols: Counter[str] = Counter()
+        for nodes in groups.values():
+            for node in nodes:
+                protocol = str(node.get("protocol") or "unknown").lower()
+                source_protocols[protocol] += 1
+        unique_protocol_counts.update(source_protocols)
+
+        source_profile_count = 0
+        if count:
+            active_sources += 1
+            total_nodes += count
+            source_profile_count = 1 + len(groups)
+            profiles.append(_profile(template, f"🇪🇺 Автовыбор | {name}", [node for nodes in groups.values() for node in nodes]))
+            for location in sorted(groups, key=lambda x: (x == "Неизвестная локация", x.casefold())):
+                flag = _flag_for_location(location)
+                profiles.append(_profile(template, f"{flag} {location} | {name}", groups[location]))
+            print(f"  [ok] {count} unique entries in {len(groups)} location profiles")
+        else:
             print("  [warning] no supported entries; skipping this source")
-            continue
-        active_sources += 1
-        total_nodes += count
-        profiles.append(_profile(template, f"🇪🇺 Автовыбор | {name}", [node for nodes in groups.values() for node in nodes]))
-        for location in sorted(groups, key=lambda x: (x == "Неизвестная локация", x.casefold())):
-            flag = _flag_for_location(location)
-            profiles.append(_profile(template, f"{flag} {location} | {name}", groups[location]))
-        print(f"  [ok] {count} unique entries in {len(groups)} location profiles")
+
+        source_results.append({
+            "project": name,
+            "status": "success" if count else "empty",
+            "feeds_total": len(urls),
+            "feeds_successful": source_feed_successful,
+            "feeds_failed": source_feed_failed,
+            "extracted_entries": source_extracted,
+            "unique_entries_after_project_deduplication": count,
+            "location_groups": len(groups),
+            "profiles_created": source_profile_count,
+            "protocol_unique": dict(sorted(source_protocols.items())),
+            "feeds": source_feed_details,
+        })
+
     if not profiles:
+        report = {
+            "report_type": "aeryxmix-build-report",
+            "report_version": 1,
+            "status": "failed",
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "started_at": started_at,
+            "duration_seconds": round(time.perf_counter() - started_clock, 3),
+            "sources_total": len(sources),
+            "sources_with_entries": active_sources,
+            "feeds_total": feed_total,
+            "feeds_successful": feed_successful,
+            "feeds_failed": feed_failed,
+            "extracted_entries": total_extracted,
+            "unique_config_count": total_nodes,
+            "profile_count": 0,
+            "source_results": source_results,
+            "protocol_unique": dict(sorted(unique_protocol_counts.items())),
+            "connectivity_validation_performed": False,
+            "core_validation_performed": False,
+            "xray_validation_performed": False,
+            "message": "No supported entries; the previously published AeryxMIX file was left untouched.",
+        }
+        _write_report(report)
         print("ERROR: no supported entries; existing AeryxMIX left untouched", file=sys.stderr)
         return 2
+
     payload = json.dumps(profiles, ensure_ascii=False, indent=2) + "\n"
     temp = OUTPUT_FILE.with_name(OUTPUT_FILE.name + ".tmp")
     temp.write_text(payload, encoding="utf-8")
     temp.replace(OUTPUT_FILE)
+
+    output_bytes = OUTPUT_FILE.read_bytes()
+    output_hash = hashlib.sha256(output_bytes).hexdigest()
+    protocol_profile_entries: Counter[str] = Counter()
+    config_entries_in_profiles = 0
+    for profile in profiles:
+        for outbound in profile.get("outbounds", []):
+            if not isinstance(outbound, dict):
+                continue
+            tag = str(outbound.get("tag") or "")
+            protocol = str(outbound.get("protocol") or "").lower()
+            if tag.startswith("proxy") and protocol:
+                protocol_profile_entries[protocol] += 1
+                config_entries_in_profiles += 1
+
+    report = {
+        "report_type": "aeryxmix-build-report",
+        "report_version": 1,
+        "status": "success",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "started_at": started_at,
+        "duration_seconds": round(time.perf_counter() - started_clock, 3),
+        "sources_total": len(sources),
+        "sources_with_entries": active_sources,
+        "feeds_total": feed_total,
+        "feeds_successful": feed_successful,
+        "feeds_failed": feed_failed,
+        "extracted_entries": total_extracted,
+        "unique_config_count": total_nodes,
+        "profile_count": len(profiles),
+        "config_entries_in_profiles": config_entries_in_profiles,
+        "protocol_unique": dict(sorted(unique_protocol_counts.items())),
+        "protocol_profile_entries": dict(sorted(protocol_profile_entries.items())),
+        "source_results": source_results,
+        "output_file": OUTPUT_FILE.name,
+        "output_size_bytes": len(output_bytes),
+        "output_sha256": output_hash,
+        "connectivity_validation_performed": False,
+        "core_validation_performed": False,
+        "xray_validation_performed": False,
+        "note": "Extracted entries are counted before per-project deduplication. unique_config_count counts entries after deduplication within each project. config_entries_in_profiles includes repeats caused by auto-select and regional profiles. Network/Core/Xray validation is not performed by AeryxMIX.",
+    }
+    _write_report(report)
+
     print("\n=== AeryxMIX build summary ===")
     print(f"Sources with entries: {active_sources}/{len(sources)}")
+    print(f"Feeds: {feed_successful}/{feed_total} successful")
+    print(f"Extracted entries: {total_extracted}")
     print(f"Profiles: {len(profiles)}")
-    print(f"Unique entries: {total_nodes}")
-    print(f"Output: {OUTPUT_FILE.name} ({OUTPUT_FILE.stat().st_size} bytes)")
+    print(f"Unique entries after project deduplication: {total_nodes}")
+    print(f"Config entries in published profiles: {config_entries_in_profiles}")
+    print(f"Output: {OUTPUT_FILE.name} ({len(output_bytes)} bytes)")
     print("Connectivity/Core/Xray validation: disabled")
-    print("SHA-256:", hashlib.sha256(OUTPUT_FILE.read_bytes()).hexdigest())
+    print("SHA-256:", output_hash)
+    print("Report:", REPORT_FILE.name)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(build())
+    try:
+        raise SystemExit(build())
+    except SystemExit:
+        raise
+    except Exception as exc:
+        _failure_report(str(exc), type(exc).__name__)
+        raise
