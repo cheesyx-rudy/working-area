@@ -6,10 +6,8 @@ on:
     branches: [main]
     paths:
       - 'sourcet.txt'
-      - 'mix_parser.py'
       - 'mix-profile-template.json'
       - 'tests/**'
-      - '.github/workflows/build-mix.yml'
 
 permissions:
   contents: write
