@@ -1,0 +1,44 @@
+name: Verify AeryxMIX build report
+
+on:
+  push:
+    branches:
+      - feature/mix-build-metadata
+    paths:
+      - "mix_parser.py"
+      - "tests/**"
+      - ".github/workflows/build-mix.yml"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "mix_parser.py"
+      - "tests/**"
+      - ".github/workflows/build-mix.yml"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check "PyYAML>=6,<7" "Babel>=2.15,<3"
+
+      - name: Compile MIX parser
+        run: python -m py_compile mix_parser.py
+
+      - name: Run offline parser tests
+        run: python -m unittest discover -s tests -v
