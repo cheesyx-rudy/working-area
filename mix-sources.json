@@ -8,6 +8,13 @@
       ]
     },
     {
+      "name": "HalyavaBoost",
+      "urls": [
+        "https://HalyavaBoost.vspboost.ru/s/Adx2tN",
+        "https://admin2.vspboost.ru/s/rZ7ekY"
+      ]
+    },
+    {
       "name": "#РКП - БС",
       "urls": [
         "https://pozor.bond/sub/18ikyo30j8az"
@@ -36,18 +43,6 @@
       "name": "happcluchi",
       "urls": [
         "https://freevpn.happcluchi.workers.dev"
-      ]
-    },
-    {
-      "name": "AkresVPN",
-      "urls": [
-        "https://raw.githubusercontent.com/theakres/VPN/main/all"
-      ]
-    },
-    {
-      "name": "AkresVPN - БС",
-      "urls": [
-        "https://github.com/theakres/VPN/raw/main/bwl"
       ]
     },
     {
