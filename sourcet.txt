@@ -6,6 +6,10 @@
 https://aeryxvpn-sub.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
 
+[HalyavaBoost]
+https://HalyavaBoost.vspboost.ru/s/Adx2tN
+https://admin2.vspboost.ru/s/rZ7ekY
+
 [#РКП - БС]
 https://pozor.bond/sub/18ikyo30j8az
 
