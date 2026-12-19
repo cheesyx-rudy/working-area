@@ -6,6 +6,9 @@
 https://aeryxvpn-sub.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
 
+[HavenVPN]
+https://havenvpn.vercel.app/api/sub?type=auto&uid=5086800479&k=init&sig=8edf1252ee0c4248
+
 [HalyavaBoost]
 https://HalyavaBoost.vspboost.ru/s/Adx2tN
 https://admin2.vspboost.ru/s/rZ7ekY
