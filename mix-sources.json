@@ -8,6 +8,12 @@
       ]
     },
     {
+      "name": "HavenVPN",
+      "urls": [
+        "https://havenvpn.vercel.app/api/sub?type=auto&uid=5086800479&k=init&sig=8edf1252ee0c4248"
+      ]
+    },
+    {
       "name": "HalyavaBoost",
       "urls": [
         "https://HalyavaBoost.vspboost.ru/s/Adx2tN",

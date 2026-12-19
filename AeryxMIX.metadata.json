@@ -2,30 +2,30 @@
   "report_type": "aeryxmix-build-report",
   "report_version": 1,
   "status": "success",
-  "generated_at": "2026-12-19T11:18:09Z",
-  "started_at": "2026-12-19T11:17:51Z",
-  "duration_seconds": 17.74,
-  "sources_total": 16,
-  "sources_with_entries": 16,
-  "feeds_total": 20,
-  "feeds_successful": 20,
+  "generated_at": "2026-12-19T11:23:23Z",
+  "started_at": "2026-12-19T11:22:56Z",
+  "duration_seconds": 26.296,
+  "sources_total": 17,
+  "sources_with_entries": 17,
+  "feeds_total": 21,
+  "feeds_successful": 21,
   "feeds_failed": 0,
-  "extracted_entries": 12319,
-  "unique_config_count": 2735,
-  "profile_count": 245,
-  "config_entries_in_profiles": 5470,
+  "extracted_entries": 12357,
+  "unique_config_count": 2754,
+  "profile_count": 249,
+  "config_entries_in_profiles": 5508,
   "protocol_unique": {
     "hysteria": 62,
     "shadowsocks": 297,
     "trojan": 23,
-    "vless": 1135,
+    "vless": 1154,
     "vmess": 1218
   },
   "protocol_profile_entries": {
     "hysteria": 124,
     "shadowsocks": 594,
     "trojan": 46,
-    "vless": 2270,
+    "vless": 2308,
     "vmess": 2436
   },
   "source_results": [
@@ -57,6 +57,28 @@
           "status": "success",
           "bytes_received": 606718,
           "extracted_entries": 444
+        }
+      ]
+    },
+    {
+      "project": "HavenVPN",
+      "status": "success",
+      "feeds_total": 1,
+      "feeds_successful": 1,
+      "feeds_failed": 0,
+      "extracted_entries": 38,
+      "unique_entries_after_project_deduplication": 19,
+      "location_groups": 3,
+      "profiles_created": 4,
+      "protocol_unique": {
+        "vless": 19
+      },
+      "feeds": [
+        {
+          "feed_number": 1,
+          "status": "success",
+          "bytes_received": 23041,
+          "extracted_entries": 38
         }
       ]
     },
@@ -435,8 +457,8 @@
     }
   ],
   "output_file": "AeryxMIX",
-  "output_size_bytes": 8893837,
-  "output_sha256": "1db662e6dec73bac356dff66fbe703a9ba34ca1dc1be477a6bcb6c1bb26b37db",
+  "output_size_bytes": 9000717,
+  "output_sha256": "275af857284af4cd3599f4e5c4d783c2958a4901e5994c8150cbe3ee53cae386",
   "connectivity_validation_performed": false,
   "core_validation_performed": false,
   "xray_validation_performed": false,
