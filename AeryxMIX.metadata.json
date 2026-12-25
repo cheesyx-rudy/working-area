@@ -2,30 +2,30 @@
   "report_type": "aeryxmix-build-report",
   "report_version": 1,
   "status": "success",
-  "generated_at": "2026-12-25T15:01:14Z",
-  "started_at": "2026-12-25T15:00:50Z",
-  "duration_seconds": 23.976,
+  "generated_at": "2026-12-25T18:01:18Z",
+  "started_at": "2026-12-25T18:00:59Z",
+  "duration_seconds": 19.795,
   "sources_total": 17,
-  "sources_with_entries": 15,
+  "sources_with_entries": 17,
   "feeds_total": 21,
-  "feeds_successful": 18,
-  "feeds_failed": 3,
-  "extracted_entries": 7455,
-  "unique_config_count": 2539,
-  "profile_count": 228,
-  "config_entries_in_profiles": 5078,
+  "feeds_successful": 21,
+  "feeds_failed": 0,
+  "extracted_entries": 7964,
+  "unique_config_count": 2462,
+  "profile_count": 248,
+  "config_entries_in_profiles": 4924,
   "protocol_unique": {
-    "hysteria": 307,
-    "shadowsocks": 204,
+    "hysteria": 304,
+    "shadowsocks": 206,
     "trojan": 7,
-    "vless": 1813,
+    "vless": 1737,
     "vmess": 208
   },
   "protocol_profile_entries": {
-    "hysteria": 614,
-    "shadowsocks": 408,
+    "hysteria": 608,
+    "shadowsocks": 412,
     "trojan": 14,
-    "vless": 3626,
+    "vless": 3474,
     "vmess": 416
   },
   "source_results": [
@@ -33,27 +33,28 @@
       "project": "AeryxVPN",
       "status": "success",
       "feeds_total": 2,
-      "feeds_successful": 1,
-      "feeds_failed": 1,
-      "extracted_entries": 556,
-      "unique_entries_after_project_deduplication": 139,
-      "location_groups": 14,
-      "profiles_created": 15,
+      "feeds_successful": 2,
+      "feeds_failed": 0,
+      "extracted_entries": 1144,
+      "unique_entries_after_project_deduplication": 143,
+      "location_groups": 16,
+      "profiles_created": 17,
       "protocol_unique": {
         "hysteria": 1,
-        "vless": 138
+        "vless": 142
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 295372,
-          "extracted_entries": 556
+          "bytes_received": 319488,
+          "extracted_entries": 572
         },
         {
           "feed_number": 2,
-          "status": "failed",
-          "error_type": "HTTPError"
+          "status": "success",
+          "bytes_received": 576172,
+          "extracted_entries": 572
         }
       ]
     },
@@ -65,8 +66,8 @@
       "feeds_failed": 0,
       "extracted_entries": 124,
       "unique_entries_after_project_deduplication": 62,
-      "location_groups": 2,
-      "profiles_created": 3,
+      "location_groups": 1,
+      "profiles_created": 2,
       "protocol_unique": {
         "vless": 62
       },
@@ -74,7 +75,7 @@
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 34252,
+          "bytes_received": 35409,
           "extracted_entries": 124
         }
       ]
@@ -85,29 +86,29 @@
       "feeds_total": 2,
       "feeds_successful": 2,
       "feeds_failed": 0,
-      "extracted_entries": 544,
-      "unique_entries_after_project_deduplication": 541,
+      "extracted_entries": 440,
+      "unique_entries_after_project_deduplication": 438,
       "location_groups": 36,
       "profiles_created": 37,
       "protocol_unique": {
-        "hysteria": 35,
+        "hysteria": 28,
         "shadowsocks": 78,
         "trojan": 4,
-        "vless": 339,
-        "vmess": 85
+        "vless": 247,
+        "vmess": 81
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 38649,
-          "extracted_entries": 144
+          "bytes_received": 23314,
+          "extracted_entries": 84
         },
         {
           "feed_number": 2,
           "status": "success",
-          "bytes_received": 157154,
-          "extracted_entries": 400
+          "bytes_received": 147617,
+          "extracted_entries": 356
         }
       ]
     },
@@ -193,21 +194,21 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 203,
-      "unique_entries_after_project_deduplication": 203,
-      "location_groups": 31,
-      "profiles_created": 32,
+      "extracted_entries": 188,
+      "unique_entries_after_project_deduplication": 188,
+      "location_groups": 27,
+      "profiles_created": 28,
       "protocol_unique": {
-        "hysteria": 25,
+        "hysteria": 27,
         "trojan": 1,
-        "vless": 177
+        "vless": 160
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 64443,
-          "extracted_entries": 203
+          "bytes_received": 61426,
+          "extracted_entries": 188
         }
       ]
     },
@@ -217,21 +218,21 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 349,
+      "extracted_entries": 350,
       "unique_entries_after_project_deduplication": 292,
-      "location_groups": 39,
-      "profiles_created": 40,
+      "location_groups": 36,
+      "profiles_created": 37,
       "protocol_unique": {
-        "hysteria": 182,
+        "hysteria": 190,
         "shadowsocks": 17,
-        "vless": 93
+        "vless": 85
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 80410,
-          "extracted_entries": 349
+          "bytes_received": 78686,
+          "extracted_entries": 350
         }
       ]
     },
@@ -241,28 +242,28 @@
       "feeds_total": 2,
       "feeds_successful": 2,
       "feeds_failed": 0,
-      "extracted_entries": 363,
-      "unique_entries_after_project_deduplication": 361,
-      "location_groups": 32,
-      "profiles_created": 33,
+      "extracted_entries": 334,
+      "unique_entries_after_project_deduplication": 333,
+      "location_groups": 35,
+      "profiles_created": 36,
       "protocol_unique": {
-        "hysteria": 33,
-        "shadowsocks": 77,
-        "vless": 169,
-        "vmess": 82
+        "hysteria": 25,
+        "shadowsocks": 79,
+        "vless": 152,
+        "vmess": 77
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 2129,
-          "extracted_entries": 5
+          "bytes_received": 2461,
+          "extracted_entries": 6
         },
         {
           "feed_number": 2,
           "status": "success",
-          "bytes_received": 103253,
-          "extracted_entries": 358
+          "bytes_received": 96476,
+          "extracted_entries": 328
         }
       ]
     },
@@ -272,59 +273,67 @@
       "feeds_total": 1,
       "feeds_successful": 1,
       "feeds_failed": 0,
-      "extracted_entries": 17,
-      "unique_entries_after_project_deduplication": 17,
-      "location_groups": 6,
-      "profiles_created": 7,
+      "extracted_entries": 7,
+      "unique_entries_after_project_deduplication": 7,
+      "location_groups": 4,
+      "profiles_created": 5,
       "protocol_unique": {
         "hysteria": 2,
-        "vless": 14,
+        "vless": 4,
         "vmess": 1
       },
       "feeds": [
         {
           "feed_number": 1,
           "status": "success",
-          "bytes_received": 10972,
-          "extracted_entries": 17
+          "bytes_received": 4236,
+          "extracted_entries": 7
         }
       ]
     },
     {
       "project": "PizdukVPN - БС",
-      "status": "empty",
+      "status": "success",
       "feeds_total": 1,
-      "feeds_successful": 0,
-      "feeds_failed": 1,
-      "extracted_entries": 0,
-      "unique_entries_after_project_deduplication": 0,
-      "location_groups": 0,
-      "profiles_created": 0,
-      "protocol_unique": {},
+      "feeds_successful": 1,
+      "feeds_failed": 0,
+      "extracted_entries": 17,
+      "unique_entries_after_project_deduplication": 14,
+      "location_groups": 7,
+      "profiles_created": 8,
+      "protocol_unique": {
+        "vless": 14
+      },
       "feeds": [
         {
           "feed_number": 1,
-          "status": "failed",
-          "error_type": "HTTPError"
+          "status": "success",
+          "bytes_received": 7985,
+          "extracted_entries": 17
         }
       ]
     },
     {
       "project": "PizdukVPN - ЧС",
-      "status": "empty",
+      "status": "success",
       "feeds_total": 1,
-      "feeds_successful": 0,
-      "feeds_failed": 1,
-      "extracted_entries": 0,
-      "unique_entries_after_project_deduplication": 0,
-      "location_groups": 0,
-      "profiles_created": 0,
-      "protocol_unique": {},
+      "feeds_successful": 1,
+      "feeds_failed": 0,
+      "extracted_entries": 61,
+      "unique_entries_after_project_deduplication": 61,
+      "location_groups": 16,
+      "profiles_created": 17,
+      "protocol_unique": {
+        "hysteria": 2,
+        "vless": 50,
+        "vmess": 9
+      },
       "feeds": [
         {
           "feed_number": 1,
-          "status": "failed",
-          "error_type": "HTTPError"
+          "status": "success",
+          "bytes_received": 32067,
+          "extracted_entries": 61
         }
       ]
     },
@@ -443,8 +452,8 @@
     }
   ],
   "output_file": "AeryxMIX",
-  "output_size_bytes": 8628734,
-  "output_sha256": "32959c2489bd896cb1695902a306215dbc98668646b47bad3fa83b911230246f",
+  "output_size_bytes": 8824519,
+  "output_sha256": "a13db60ef4ff2482c9da2c9c558195d1c7479c4a3e78bf2a68e2dbdffab430d9",
   "connectivity_validation_performed": false,
   "core_validation_performed": false,
   "xray_validation_performed": false,
