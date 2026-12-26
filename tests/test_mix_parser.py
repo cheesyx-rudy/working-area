@@ -90,6 +90,54 @@ https://example.com/three
         with self.assertRaisesRegex(ValueError, "full http"):
             mix._parse_source_text("[project]\nnot-a-url")
 
+    def test_xhttp_malformed_extra_is_dropped_not_published_as_string(self):
+        uri = (
+            "vless://11111111-1111-1111-1111-111111111111@node.example:443"
+            "?security=tls&type=xhttp&path=%2Fup&mode=auto&extra=%7B#🇩🇪 Германия"
+        )
+        records = mix._extract_records(uri)
+        xhttp = records[0][0]["streamSettings"]["xhttpSettings"]
+        self.assertEqual(xhttp["path"], "/up")
+        self.assertEqual(xhttp["mode"], "auto")
+        self.assertNotIn("extra", xhttp)
+
+    def test_xhttp_splithttp_alias_keeps_extra_object(self):
+        import json as _json
+        import urllib.parse as _parse
+        extra = _parse.quote(_json.dumps({"xmux": {"maxConcurrency": "16-32"}}), safe="")
+        uri = (
+            "vless://11111111-1111-1111-1111-111111111111@node.example:443"
+            f"?security=tls&type=splithttp&path=%2Fup&extra={extra}#🇩🇪 Германия"
+        )
+        records = mix._extract_records(uri)
+        stream = records[0][0]["streamSettings"]
+        self.assertEqual(stream["network"], "xhttp")
+        self.assertEqual(stream["xhttpSettings"]["extra"], {"xmux": {"maxConcurrency": "16-32"}})
+
+    def test_mihomo_xhttp_opts_extra_is_mapped(self):
+        source = """proxies:
+  - name: 🇩🇪 Германия
+    type: vless
+    server: de.example
+    port: 443
+    uuid: 11111111-1111-1111-1111-111111111111
+    tls: true
+    servername: cdn.example
+    network: xhttp
+    xhttp-opts:
+      path: /up
+      host: cdn.example
+      mode: stream-one
+      x-padding-bytes: 100-1000
+      reuse-settings:
+        max-connections: 3
+"""
+        records = mix._extract_records(source)
+        xhttp = records[0][0]["streamSettings"]["xhttpSettings"]
+        self.assertEqual(xhttp["mode"], "stream-one")
+        self.assertEqual(xhttp["extra"]["xPaddingBytes"], "100-1000")
+        self.assertEqual(xhttp["extra"]["xmux"], {"max-connections": 3})
+
 
 if __name__ == "__main__":
     unittest.main()

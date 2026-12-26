@@ -2,11 +2,15 @@ name: Build AeryxMIX subscription
 
 on:
   workflow_dispatch:
+  schedule:
+    # README promises a rebuild every 30 minutes; workflow_dispatch alone is not a cron.
+    - cron: '*/30 * * * *'
   push:
     branches: [main]
     paths:
       - 'sourcet.txt'
       - 'mix-profile-template.json'
+      - 'mix_parser.py'
       - 'tests/**'
 
 permissions:

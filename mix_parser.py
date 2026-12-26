@@ -204,7 +204,7 @@ def _parse_uri(uri: str) -> tuple[dict, str, str]:
         raise ValueError("host or port missing")
     label = unquote(parsed.fragment or "")
     network = _first(query, "type", _first(query, "network", "tcp")).lower()
-    network = {"http-upgrade": "httpupgrade", "h2": "http"}.get(network, network)
+    network = {"http-upgrade": "httpupgrade", "h2": "http", "splithttp": "xhttp"}.get(network, network)
     if network not in {"tcp", "ws", "grpc", "httpupgrade", "xhttp", "http", "kcp"}:
         raise ValueError("unsupported transport: " + network)
     security = _first(query, "security", "none").lower()
@@ -242,9 +242,13 @@ def _parse_uri(uri: str) -> tuple[dict, str, str]:
             opts["host"] = _first(query, "host")
         if network == "xhttp" and _first(query, "extra"):
             try:
-                opts["extra"] = json.loads(_first(query, "extra"))
+                extra = json.loads(_first(query, "extra"))
             except Exception:
-                opts["extra"] = _first(query, "extra")
+                extra = None
+            # Xray requires xhttpSettings.extra to be an object; a raw string makes
+            # the whole profile invalid, so malformed values are dropped.
+            if isinstance(extra, dict):
+                opts["extra"] = extra
         stream[key] = opts
     elif network == "http":
         opts = {"path": _first(query, "path", "/")}
@@ -323,10 +327,20 @@ def _mihomo_record(proxy: dict) -> tuple[dict, str, str] | None:
         key = "httpupgradeSettings" if network == "httpupgrade" else "xhttpSettings"
         opts = proxy.get("http-upgrade-opts" if network == "httpupgrade" else "xhttp-opts") or {}
         stream[key] = {"path": str(opts.get("path") or "/"), **({"host": opts.get("host")} if opts.get("host") else {})}
-        if network == "xhttp" and opts.get("mode"):
-            stream[key]["mode"] = str(opts["mode"])
-        if network == "xhttp" and opts.get("extra"):
-            stream[key]["extra"] = opts["extra"]
+        if network == "xhttp":
+            if opts.get("mode"):
+                stream[key]["mode"] = str(opts["mode"])
+            extra = opts.get("extra") if isinstance(opts.get("extra"), dict) else {}
+            extra = dict(extra)
+            for source_key, target_key in (
+                ("x-padding-bytes", "xPaddingBytes"),
+                ("reuse-settings", "xmux"),
+                ("no-sse-header", "noSSEHeader"),
+            ):
+                if source_key in opts and target_key not in extra:
+                    extra[target_key] = opts[source_key]
+            if extra:
+                stream[key]["extra"] = extra
     if kind == "vless":
         user = {"id": str(proxy.get("uuid") or ""), "encryption": "none", "level": 8}
         if proxy.get("flow"):
