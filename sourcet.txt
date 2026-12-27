@@ -6,6 +6,12 @@
 https://aeryxvpn-sub.aeryxvpn.workers.dev
 https://raw.githubusercontent.com/cheesyx-rudy/AeryxVPNJSON/main/AeryxVPN.json
 
+[Nova VPN - ЧС]
+https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20AUTO%F0%9F%8E%84
+
+[Nova VPN - БС]
+https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84
+
 [HavenVPN]
 https://havenvpn.vercel.app/api/sub?type=auto&uid=5086800479&k=init&sig=8edf1252ee0c4248
 
